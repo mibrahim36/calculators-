@@ -1,0 +1,216 @@
+/* ── Reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Root Variables ── */
+:root {
+  --bg-body:       #1a2535;
+  --bg-calc:       #1e2d3e;
+  --bg-display:    transparent;
+  --bg-btn-num:    #243448;
+  --bg-btn-op:     #2a3d52;
+  --bg-btn-special:#1f3547;
+  --bg-btn-eq:     #2a8a7a;
+  --bg-btn-ac:     #2d6e8e;
+
+  --border-color:  rgba(255,255,255,0.06);
+  --border-btn:    rgba(255,255,255,0.08);
+
+  --text-display:  #e8f4f0;
+  --text-expr:     rgba(180,210,200,0.55);
+  --text-num:      #c8ddd8;
+  --text-op:       #7ecfbe;
+  --text-special:  #89c4d4;
+  --text-eq:       #ffffff;
+  --text-ac:       #a0dff0;
+
+  --shadow-calc:   0 24px 64px rgba(0,0,0,0.55), 0 4px 16px rgba(0,0,0,0.3);
+  --shadow-btn:    0 2px 6px rgba(0,0,0,0.3);
+  --shadow-eq:     0 4px 20px rgba(42,138,122,0.4);
+
+  --radius-calc:   20px;
+  --radius-btn:    12px;
+  --radius-eq:     12px;
+
+  --gap:           10px;
+  --btn-h:         58px;
+}
+
+/* ── Body ── */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-body);
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(40,90,120,0.35) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 85%, rgba(20,60,80,0.3) 0%, transparent 50%);
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ── Calculator Card ── */
+.calculator {
+  background: var(--bg-calc);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-calc);
+  padding: 22px 18px 20px;
+  width: 300px;
+  box-shadow: var(--shadow-calc);
+  backdrop-filter: blur(10px);
+  animation: fadeUp 0.45s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+/* ── Display ── */
+.display {
+  padding: 10px 6px 18px;
+  text-align: right;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.expression {
+  font-size: 13px;
+  color: var(--text-expr);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  min-height: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result {
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--text-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  word-break: break-all;
+  transition: transform 0.12s ease;
+}
+
+.result.pop {
+  transform: scale(1.05);
+}
+
+/* ── Button Grid ── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+}
+
+/* ── Base Button ── */
+.btn {
+  height: var(--btn-h);
+  border: 1px solid var(--border-btn);
+  border-radius: var(--radius-btn);
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-btn);
+  transition: transform 0.09s ease, filter 0.09s ease, box-shadow 0.09s;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Subtle inner shine */
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.05), transparent);
+  border-radius: var(--radius-btn) var(--radius-btn) 0 0;
+  pointer-events: none;
+}
+
+.btn:active {
+  transform: scale(0.91);
+  filter: brightness(0.8);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+}
+
+/* ── Number Buttons ── */
+.btn-num {
+  background: var(--bg-btn-num);
+  color: var(--text-num);
+  font-weight: 400;
+}
+.btn-num:hover { background: #2b3d52; }
+
+/* Zero — span 2 cols, left-aligned text */
+.btn-zero {
+  grid-column: span 2;
+  justify-content: flex-start;
+  padding-left: 22px;
+}
+
+/* ── Operator Buttons ── */
+.btn-op {
+  background: var(--bg-btn-op);
+  color: var(--text-op);
+  font-size: 20px;
+  font-weight: 500;
+}
+.btn-op:hover { background: #314557; }
+
+/* ── Special Buttons (AC, ⌫, %) ── */
+.btn-special {
+  background: var(--bg-btn-special);
+  color: var(--text-special);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+.btn-special:hover { background: #25404f; }
+
+/* AC gets its own distinct teal-blue tint */
+#btn-ac {
+  background: var(--bg-btn-ac);
+  color: var(--text-ac);
+  font-weight: 600;
+}
+#btn-ac:hover { background: #34809a; }
+
+/* ── Equals Button ── */
+.btn-eq {
+  background: var(--bg-btn-eq);
+  color: var(--text-eq);
+  font-size: 22px;
+  font-weight: 500;
+  border: none;
+  box-shadow: var(--shadow-eq);
+}
+.btn-eq:hover {
+  background: #32a090;
+  box-shadow: 0 4px 24px rgba(42,160,144,0.5);
+}
+
+/* ── Error Shake ── */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%      { transform: translateX(-7px); }
+  40%      { transform: translateX(7px); }
+  60%      { transform: translateX(-4px); }
+  80%      { transform: translateX(4px); }
+}
+.shake { animation: shake 0.38s ease; }
